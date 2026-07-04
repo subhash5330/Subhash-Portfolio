@@ -14,14 +14,16 @@ TEMPLATES_DIR = Path("templates")
 @app.get("/", response_class=HTMLResponse)
 async def profile_card():
     """Serve the profile card page."""
-    html_content = (TEMPLATES_DIR / "profile.html").read_text()
+   #html_content = (TEMPLATES_DIR / "profile.html").read_text()
+    html_content = (TEMPLATES_DIR / "profile.html").read_text(encoding="utf-8")
     return HTMLResponse(content=html_content)
 
 
 @app.get("/resume", response_class=HTMLResponse)
 async def full_resume():
     """Serve the full resume page."""
-    html_content = (TEMPLATES_DIR / "resume.html").read_text()
+    #html_content = (TEMPLATES_DIR / "resume.html").read_text()
+    html_content = (TEMPLATES_DIR / "resume.html").read_text(encoding="utf-8")
     return HTMLResponse(content=html_content)
 
 
